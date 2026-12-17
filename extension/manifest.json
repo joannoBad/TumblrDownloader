@@ -1,14 +1,38 @@
 {
   "manifest_version": 2,
   "name": "Tumblr — скачать пост",
-  "version": "1.1.0",
+  "version": "1.2.2",
   "description": "Скачивает медиа и вложения выбранного поста в отдельную папку.",
-  "permissions": ["downloads", "menus"],
-  "background": {"scripts": ["background.js"]},
-  "content_scripts": [{
-    "matches": ["https://*.tumblr.com/*"],
-    "all_frames": true,
-    "js": ["post.js"]
-  }],
-  "browser_specific_settings": {"gecko": {"id": "tumblr-post-files@local.invalid"}}
+  "permissions": [
+    "downloads",
+    "menus",
+    "storage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "scripts": [
+      "routing.js",
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.tumblr.com/*"
+      ],
+      "all_frames": true,
+      "js": [
+        "post.js"
+      ]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tumblr-post-files@local.invalid"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
 }

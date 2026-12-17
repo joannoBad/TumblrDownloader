@@ -1,7 +1,7 @@
-(() => {
+﻿(() => {
   const posts = '[data-post-id],[data-postid],article,.post[id]';
   const skip = 'header,footer,nav,[data-testid*="avatar" i],[class*="avatar" i],[role="button"][aria-haspopup],.notes';
-  const direct = /\.(?:jpe?g|png|gif|webp|avif|bmp|tiff?|svg|mp4|mov|webm|m4v|mkv|avi|mp3|wav|flac|ogg|opus|m4a|aac|pdf|zip|rar|7z|tar|gz|txt|docx?|xlsx?|pptx?|epub|psd|clip)$/i;
+  const direct = /\.(?:jpe?g|pnj|png|gif|webp|avif|bmp|tiff?|svg|mp4|mov|webm|m4v|mkv|avi|mp3|wav|flac|ogg|opus|m4a|aac|pdf|zip|rar|7z|tar|gz|txt|docx?|xlsx?|pptx?|epub|psd|clip)$/i;
   function collect(post) {
     const files = new Map();
     function add(raw, score = 0) {
@@ -60,8 +60,10 @@
     if (!files.length) return show("В посте не найдено доступных файлов");
     const id = [post.dataset.postId,post.dataset.postid,post.id,post.querySelector('a[href*="/post/"]')?.href]
       .map(v => v?.match(/\d{5,24}/)?.[0]).find(Boolean) || String(Date.now());
+    const tags = [...post.querySelectorAll('a[href*="/tagged/"],a[rel~="tag"]')]
+      .map(a => a.textContent.trim().replace(/^#+/, "").trim()).filter(Boolean);
     show("Найдено файлов: " + files.length);
-    try { show(await browser.runtime.sendMessage({action:"savePost",id,files})); }
+    try { show(await browser.runtime.sendMessage({action:"savePost",id,files,tags,page:location.href})); }
     catch { show("Не удалось запустить загрузку. Обновите страницу."); }
   });
 })();

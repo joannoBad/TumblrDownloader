@@ -1,0 +1,28 @@
+﻿<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<title>Папки Tumblr</title>
+<style>
+body{max-width:850px;margin:6vh auto;padding:0 24px;font:16px/1.5 system-ui;color:#172e47;background:#f4f7fb}
+section{padding:24px;background:white;border-radius:14px;margin:20px 0}
+h2{font-size:19px;margin:0 0 12px}
+input,button{font:inherit;border:1px solid #becddd;border-radius:7px;padding:7px 10px;min-width:0}
+button{color:#154676;background:#eef5ff;cursor:pointer}
+button:hover{border-color:#146bce}
+#save{background:#145dad;color:white;padding:10px 24px}
+#root{width:90%}
+.row{display:flex;gap:6px;margin:8px 0}
+.row input{flex:1}
+.branch{border-left:2px solid #dfeaf6;margin-left:12px;padding-left:16px}
+p,small{color:#47607a} footer{position:sticky;bottom:0;background:#f4f7fb;padding:12px 0}
+</style>
+<h1>Папки Tumblr</h1>
+<section><h2><label for="root">Корневая папка</label></h2>
+<input id="root" placeholder="D:\Saved Materials">
+<p id="status"></p><small>Оставьте поле пустым для сохранения в Загрузки\Tumblr.</small></section>
+<section><h2>Папки и теги</h2>
+<p>Слева укажите имя папки, справа — тег. Для общей папки оставьте тег пустым. Например, создайте Star Wars и добавьте в неё папку Leia с тегом #leia organa.</p>
+<div id="tree"></div><button id="add">+ Папка</button>
+<p>Тег страницы имеет приоритет. В ленте используется первый настроенный тег поста, затем первый доступный. Для остальных тегов папки создаются автоматически.</p>
+<small>Изменения действуют на новые загрузки. Удаление правила не затронет файлы на диске.</small></section>
+<footer><button id="save">Сохранить</button> <span id="result" role="status"></span></footer>
+<script src="routing.js"></script><script src="options.js"></script></html>
